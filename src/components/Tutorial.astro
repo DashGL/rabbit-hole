@@ -1,0 +1,91 @@
+---
+import { Code } from "astro:components";
+import { sections, steps } from "../../scripts/lessons.mjs";
+
+interface Props { name: string }
+const { name } = Astro.props;
+const lessons = steps(name);
+---
+
+<section class="lesson" id="program">
+    <h2>Type it in C · <code>{name}.c</code></h2>
+    <p>
+        <a href="/learn/arcade.h" download>Save arcade.h</a> beside a new
+        <code>{name}.c</code> file. Use a plain text editor.
+        {name !== "triangle" && <a href="/story/forward/#setup">Set up SDL2 first.</a>}
+        Type the numbered sections in order. Keep the main code from each step.
+        Remove the temporary test before adding the next section.
+    </p>
+    <p>
+        Click a preview and press <kbd>Space</kbd> to start or retry.
+        Use the arrow keys to move and Space for action. On a controller use
+        the D-pad and the bottom face button. A green check means you won,
+        a red cross means try again. Escape or Start exits.
+    </p>
+    <p>
+        <a href={"/learn/"+name+".c"} download>Download finished C file</a>
+        {" · "}<a href={"#"+lessons[lessons.length-1]!.id}>Skip to final preview</a>
+    </p>
+    {name === "triangle" && (
+        <details>
+            <summary>Under the hood · type arcade.h yourself</summary>
+            <p>The header handles the window, drawing and clock. Save these sections in order in arcade.h. It runs with any full checkpoint below.</p>
+            {sections("arcade.h").map(part => (
+                <div>
+                    <h4>{part.title}</h4>
+                    <p>{part.description}</p>
+                    <Code code={part.code} lang="c" />
+                </div>
+            ))}
+        </details>
+    )}
+    {lessons.map((part, i) => (
+        <section id={part.id}>
+            <h3>{i+1}. {part.title}</h3>
+            <p>{part.description}</p>
+            <Code code={part.code} lang="c" />
+            {part.test && (
+                <details>
+                    <summary>Temporary test · add at the bottom for this step only</summary>
+                    <Code code={part.test.trim()} lang="c" />
+                </details>
+            )}
+            <p><strong>Try it.</strong> {part.goal}</p>
+            <div class="flex items-center flex-wrap gap-4 mb-4">
+                <button type="button" class="btn btn-primary btn-sm" data-step={part.id}>
+                    Run step {i+1}
+                </button>
+                <a href={"/previews/"+part.id+".c"} download={name+".c"}>Full source for step {i+1}</a>
+            </div>
+            <div data-player></div>
+        </section>
+    ))}
+</section>
+<style>
+    .lesson, section { scroll-margin-top: 5rem; min-width: 0 }
+    summary { cursor: pointer; font-weight: 600 }
+    details { padding: .8rem; border: 1px solid currentColor; border-radius: .5rem }
+    .lesson :global(iframe) { width: 100%; aspect-ratio: 480 / 272; border: 0; border-radius: .5rem }
+    .lesson :global(pre) { overflow-x: auto; font-size: .85rem }
+</style>
+<script>
+    document.addEventListener("click", event => {
+        if (!(event.target instanceof HTMLElement)) return;
+        const button = event.target.closest<HTMLButtonElement>("button[data-step]");
+        if (!button) return;
+        const player = button.parentElement!.nextElementSibling!;
+        const stop = player.hasChildNodes();
+        document.querySelectorAll("[data-player]").forEach(el => el.replaceChildren());
+        document.querySelectorAll<HTMLButtonElement>("button[data-step]").forEach(el => {
+            el.textContent = "Run step " + el.dataset.step!.split("-")[1];
+        });
+        if (stop) return;
+        const frame = document.createElement("iframe");
+        frame.title = "C preview for " + button.dataset.step;
+        frame.src = "/learn/preview.html?" + button.dataset.step;
+        player.append(frame);
+        button.textContent = "Stop preview";
+        frame.scrollIntoView({ block: "nearest" });
+        frame.focus({ preventScroll: true });
+    });
+</script>

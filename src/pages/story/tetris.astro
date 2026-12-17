@@ -1,4 +1,5 @@
 ---
+import Tutorial from "@components/Tutorial.astro";
 import Story from "@layouts/Story.astro";
 import { Image } from "astro:assets";
 
@@ -18,125 +19,70 @@ import complete from "@assets/concepts/block_complete.png";
     <Image
         class="rounded-lg"
         src={start}
-        alt="Kion falls into the Digital World"
+        alt="Falling blocks bar the way to a pyramid"
     />
     <h1>Tetris</h1>
+    <a href="#program" class="link">Jump to the C tutorial and previews</a>
 
     <h2>Story</h2>
     <p>
-        Dashie: <Dashie>This is my line</Dashie>
+        <Kion>Is that a pyramid? Somebody lives here!</Kion> Kion waved both arms. A
+        square shadow fell over him. Dashie yanked him back by the collar as four
+        blocks hit the sand.
     </p>
     <p>
-        Kion: <Kion>This is my line</Kion>
+        <Dashie>Friendly bunch.</Dashie>
+    </p>
+    <p>
+        More pieces drifted down in front of the entrance. Kion turned an L on its
+        side and slid it under a ledge. The whole bottom row blinked out. Everything
+        above it fell one row closer to his toes.
+    </p>
+    <p>
+        <Kion>Okay. I can get us in. Keep an eye out for a long one.</Kion>
     </p>
 
-    <h2>Concept</h2>
-    <Image
-        class="rounded-lg"
-        src={title}
-        alt="Title screen for brickout game with SDL on linux"
-    />
-    <Image
-        class="rounded-lg"
-        src={game}
-        alt="Title screen for brickout game with SDL on linux"
-    />
-    <Image
-        class="rounded-lg"
-        src={lose}
-        alt="Title screen for brickout game with SDL on linux"
-    />
-    <Image
-        class="rounded-lg"
-        src={complete}
-        alt="Title screen for brickout game with SDL on linux"
-    />
+    <details>
+        <summary>Original concept art</summary>
+        <Image
+            class="rounded-lg"
+            src={title}
+            alt="Tetris title screen"
+        />
+        <Image
+            class="rounded-lg"
+            src={game}
+            alt="Tetris gameplay"
+        />
+        <Image
+            class="rounded-lg"
+            src={lose}
+            alt="Tetris defeat screen"
+        />
+        <Image
+            class="rounded-lg"
+            src={complete}
+            alt="Tetris completion screen"
+        />
+    </details>
+    <Tutorial name="blocks" />
 
-    <h2>Program</h2>
-
-    <ol>
-        <li>
-            <strong>Loading Game Assets</strong>
-            <ul>
-                <li>Load images for the tetrominoes and background.</li>
-                <li>Set up texture loading with SDL.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Creating the Title Screen</strong>
-            <ul>
-                <li>Display a title graphic.</li>
-                <li>Implement a start button.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Implementing the Game Loop</strong>
-            <ul>
-                <li>Handle user input (arrow keys for movement).</li>
-                <li>Update the tetromino's position.</li>
-                <li>
-                    Check for collisions (with walls and other tetrominoes).
-                </li>
-                <li>Update the game board with tetromino positions.</li>
-                <li>Manage the game board and clearing lines.</li>
-                <li>Render the game board and tetrominoes.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Handling Tetromino Movement</strong>
-            <ul>
-                <li>Move tetromino down automatically at regular intervals.</li>
-                <li>Speed up tetromino movement as the game progresses.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Handling Tetromino Rotation</strong>
-            <ul>
-                <li>Rotate tetromino clockwise or counterclockwise.</li>
-                <li>Check for collisions after rotation.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Generating New Tetrominoes</strong>
-            <ul>
-                <li>Randomly select and generate new tetrominoes.</li>
-                <li>
-                    Ensure tetrominoes spawn at the top center of the game
-                    board.
-                </li>
-            </ul>
-        </li>
-        <li>
-            <strong>Ending the Game</strong>
-            <ul>
-                <li>
-                    End the game when tetrominoes reach the top of the screen.
-                </li>
-                <li>Display a game over message.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Scoring</strong>
-            <ul>
-                <li>Keep track of and display the player's score.</li>
-                <li>Increment the score for each cleared line.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Creating Success Screen</strong>
-            <ul>
-                <li>
-                    Display a success message when a certain number of lines are
-                    cleared.
-                </li>
-                <li>Provide an option to restart the game.</li>
-            </ul>
-        </li>
-    </ol>
-
-    <Image
-        class="rounded-lg"
-        src={end}
-        alt="Kion falls into the Digital World"
-    />
+    <h2 id="ending" class="scroll-mt-20">Conclusion</h2>
+    <p>
+        <Dashie>Long one!</Dashie>
+    </p>
+    <p>
+        Kion dropped it down the shaft he'd left open. Four rows vanished at once. A
+        ramp unfolded from the side of the pyramid and came to rest at his feet.
+    </p>
+    <p>
+        <Kion>That's a spaceship.</Kion>
+    </p>
+    <p>
+        <Dashie>Good eye, weeb. Any idea what that button does?</Dashie>
+    </p>
+    <p>
+        Kion pressed it. A great many little red dots appeared on the radar.
+    </p>
+    <Image class="rounded-lg" src={end} alt="A spaceship emerges from the pyramid" />
 </Story>

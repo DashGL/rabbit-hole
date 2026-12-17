@@ -33,7 +33,7 @@ const steps = [
         filled: false,
     },
     {
-        title: "Astroids",
+        title: "Asteroids",
         href: "/story/astroids",
         filled: false,
     },
@@ -63,7 +63,7 @@ const prev = steps[index - 1];
 const next = steps[index + 1];
 ---
 
-<Page>
+<Page title={`${steps[index]?.title} | Down the Rabbit Hole`}>
     <div class="max-w-screen-xl mx-auto flex flex-wrap py-6">
         <aside class="w-full md:w-1/3 flex-col items-center px-3 hidden md:flex">
             <ul class="steps steps-vertical">
@@ -79,7 +79,7 @@ const next = steps[index + 1];
             </ul>
         </aside>
         <!-- Posts Section -->
-        <section class="w-full md:w-2/3 flex flex-col px-3 space-y-4 prose">
+        <section class="w-full md:w-2/3 min-w-0 flex flex-col px-3 space-y-4 prose">
             <slot />
             <!--Pagination -->
             <div

@@ -1,4 +1,5 @@
 ---
+import Tutorial from "@components/Tutorial.astro";
 import Story from "@layouts/Story.astro";
 import { Image } from "astro:assets";
 
@@ -9,7 +10,7 @@ import Dashie from "@components/Dashie.astro";
 import Kion from "@components/Kion.astro";
 
 const images: string[] = [];
-for (let i = 0; i < 12; i++) {
+for (let i = 0; i < 11; i++) {
     const num = i.toString().padStart(2, "0");
     images.push(`/storyboard/astroids-${num}.png`);
 }
@@ -24,144 +25,77 @@ import complete from "@assets/concepts/astroids_complete.png";
     <Image
         class="rounded-lg"
         src={start}
-        alt="Kion falls into the Digital World"
+        alt="Kion takes the controls in an asteroid field"
     />
-    <h1>Astroids</h1>
+    <h1>Asteroids</h1>
+    <a href="#program" class="link">Jump to the C tutorial and previews</a>
 
     <h2>Story</h2>
     <p>
-        Dashie: <Dashie>This is my line</Dashie>
+        <Kion>How many more levels? And what happens to you when I finish? Do you go
+        back to the tunnel and wait for the next guy?</Kion>
     </p>
     <p>
-        Kion: <Kion>This is my line</Kion>
+        Dashie stared at him. <Dashie>You really don't get it, do you?</Dashie> She
+        unbuckled her belt and climbed out of the pilot's seat. <Dashie>Go on, then.
+        Beat the level.</Dashie>
+    </p>
+    <p>
+        A rock the size of his apartment filled the windshield. Kion hit the
+        thruster, turned hard and let go. The ship kept sliding sideways.
+    </p>
+    <p>
+        <Kion>Dashie? Where are the brakes?</Kion>
+    </p>
+    <p>
+        From the back came the unmistakable sound of a seat belt clicking shut.
     </p>
 
-    <h2>Concept</h2>
-    <Image
-        class="rounded-lg"
-        src={title}
-        alt="Title screen for brickout game with SDL on linux"
-    />
-    <Image
-        class="rounded-lg"
-        src={game}
-        alt="Title screen for brickout game with SDL on linux"
-    />
-    <Image
-        class="rounded-lg"
-        src={lose}
-        alt="Title screen for brickout game with SDL on linux"
-    />
-    <Image
-        class="rounded-lg"
-        src={complete}
-        alt="Title screen for brickout game with SDL on linux"
-    />
+    <details>
+        <summary>Original concept art</summary>
+        <Image
+            class="rounded-lg"
+            src={title}
+            alt="Asteroids title screen"
+        />
+        <Image
+            class="rounded-lg"
+            src={game}
+            alt="Asteroids gameplay"
+        />
+        <Image
+            class="rounded-lg"
+            src={lose}
+            alt="Asteroids defeat screen"
+        />
+        <Image
+            class="rounded-lg"
+            src={complete}
+            alt="Asteroids completion screen"
+        />
+    </details>
+    <details>
+        <summary>Original storyboard panels</summary>
+        {images.map((src, i) => (
+            <img {src} loading="lazy" alt={`Storyboard panel ${i+1}`} />
+        ))}
+    </details>
+    <Tutorial name="orbit" />
 
-    <h2>Program</h2>
-
-    <ol>
-        <li>
-            <strong>Loading Game Assets</strong>
-            <img src={images[0]} />
-            <ul>
-                <li>
-                    Load images for the player, asteroids, bullets, and
-                    background.
-                </li>
-                <li>Set up texture loading with SDL.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Creating the Title Screen</strong>
-            <img src={images[1]} />
-            <ul>
-                <li>Display a title graphic.</li>
-                <li>Implement a start button.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Implementing the Game Loop</strong>
-            <img src={images[2]} />
-            <img src={images[3]} />
-            <img src={images[4]} />
-
-            <ul>
-                <li>
-                    Handle user input (arrow keys for movement, spacebar for
-                    shooting).
-                </li>
-                <li>Update the player's position.</li>
-                <li>
-                    Update the asteroid positions and handle asteroid splitting.
-                </li>
-                <li>
-                    Handle collision detection between player, bullets, and
-                    asteroids.
-                </li>
-                <li>Render the player, asteroids, bullets, and background.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Handling Player Movement</strong>
-            <img src={images[5]} />
-
-            <ul>
-                <li>Move the player forward and rotate left/right.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Handling Player Shooting</strong>
-            <img src={images[6]} />
-            <ul>
-                <li>
-                    Allow the player to shoot bullets in the direction they are
-                    facing.
-                </li>
-                <li>Create and manage a bullet pool to reuse bullets.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Implementing Asteroid Movement</strong>
-            <img src={images[7]} />
-            <ul>
-                <li>Move asteroids in random directions.</li>
-                <li>Split asteroids into smaller pieces when shot.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Ending the Game</strong>
-            <img src={images[8]} />
-            <ul>
-                <li>
-                    End the game when the player is destroyed by an asteroid.
-                </li>
-                <li>Display a game over message.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Scoring</strong>
-            <img src={images[9]} />
-            <ul>
-                <li>Keep track of and display the player's score.</li>
-                <li>Increment the score for each asteroid destroyed.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Creating Success Screen</strong>
-            <img src={images[10]} />
-            <ul>
-                <li>
-                    Display a success message when all asteroids are destroyed.
-                </li>
-                <li>Provide an option to restart the game.</li>
-            </ul>
-        </li>
-    </ol>
-
-    <Image
-        class="rounded-lg"
-        src={end}
-        alt="Kion falls into the Digital World"
-    />
+    <h2 id="ending" class="scroll-mt-20">Conclusion</h2>
+    <p>
+        Kion blasted the last big rock into two little ones. One whizzed past the
+        window. The other punched a neat hole in the fuel tank.
+    </p>
+    <p>
+        He twisted around in his seat. <Kion>Are you okay?</Kion>
+    </p>
+    <p>
+        Dashie nodded. <Dashie>How'd we do?</Dashie>
+    </p>
+    <p>
+        <Kion>I didn't look.</Kion> He was still checking her over for cuts when the
+        engine sputtered out. The blue curve of the Earth tilted up to meet them.
+    </p>
+    <Image class="rounded-lg" src={end} alt="The damaged ship falls toward Earth" />
 </Story>

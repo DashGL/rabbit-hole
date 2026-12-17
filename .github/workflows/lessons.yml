@@ -1,0 +1,34 @@
+name: Native C lessons
+on:
+  push:
+    branches: [main]
+    paths: ['public/learn/**', 'tests/**', '.github/workflows/lessons.yml']
+  pull_request:
+    paths: ['public/learn/**', 'tests/**', '.github/workflows/lessons.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev
+      - if: runner.os == 'macOS'
+        run: brew install sdl2
+      - if: runner.os == 'Windows'
+        run: |
+          vcpkg install sdl2:x64-windows
+          cmake -S public/learn -B build "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
+      - if: runner.os != 'Windows'
+        run: |
+          cmake -S public/learn -B build
+          sh tests/check.sh
+      - run: cmake --build build --config Release

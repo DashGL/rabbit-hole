@@ -11,7 +11,7 @@ export interface Props {
 const {
     title = "DashGL",
     description = "A site about open source graphic development",
-    image = `${Astro.site}/card.png`,
+    image = `${Astro.site}card.png`,
 } = Astro.props;
 
 const author = "Kion @kion_dgl";
@@ -23,7 +23,7 @@ const creator = "@kion_dgl";
         <!-- favicon -->
         <link
             rel="shortcut icon"
-            href={`${import.meta.env.BASE_URL}/favicon.svg`}
+            href={`${import.meta.env.BASE_URL}favicon.svg`}
         />
         <meta name="generator" content={Astro.generator} />
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
@@ -31,7 +31,7 @@ const creator = "@kion_dgl";
         <!-- responsive meta -->
         <meta
             name="viewport"
-            content="width=device-width, initial-scale=1, maximum-scale=1"
+            content="width=device-width, initial-scale=1"
         />
 
         <!-- HTML Meta -->
@@ -56,34 +56,24 @@ const creator = "@kion_dgl";
         <meta name="twitter:image" content={image} />
         <meta name="twitter:card" content="summary_large_image" />
 
-        <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="sitemap" href="/sitemap-index.xml" />
         <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js"></script>
 
         <ViewTransitions />
+        <script is:inline>
+            try {
+                const theme = localStorage.getItem("theme");
+                if (theme) document.documentElement.dataset.theme = theme;
+            } catch {
+                // Use the system default when storage is disabled.
+            }
+            document.addEventListener("astro:before-swap", (event) => {
+                const theme = document.documentElement.dataset.theme;
+                if (theme) event.newDocument.documentElement.dataset.theme = theme;
+            });
+        </script>
     </head>
     <body>
         <slot />
-        <script is:inline>
-            document.documentElement.setAttribute(
-                "data-theme",
-                localStorage.getItem("theme") || "default",
-            );
-            const inputs = document.getElementsByName("theme-dropdown");
-            for (let i = 0; i < inputs.length; i++) {
-                inputs[i].addEventListener("change", () => {
-                    const theme = inputs[i].value;
-                    document.documentElement.setAttribute("data-theme", theme);
-                    localStorage.setItem("theme", theme);
-                });
-            }
-
-            document.addEventListener("astro:page-load", () => {
-                document.documentElement.setAttribute(
-                    "data-theme",
-                    localStorage.getItem("theme") || "default",
-                );
-            });
-        </script>
     </body>
 </html>

@@ -21,8 +21,11 @@ jobs:
     - name: Check with Astro
       run: npx astro check
       
-    - name: Build with Astro
-      run: npx astro build
+    - uses: mymindstorm/setup-emsdk@v14
+      with:
+        version: '7.0.2'
+    - name: Build lessons and site
+      run: npm run build
       
     - name: Check for unused dependencies
       run: npx knip
