@@ -1,4 +1,5 @@
 ---
+import Tutorial from "@components/Tutorial.astro";
 import Story from "@layouts/Story.astro";
 import { Image } from "astro:assets";
 
@@ -24,130 +25,74 @@ import complete from "@assets/concepts/snake_complete.png";
     <Image
         class="rounded-lg"
         src={start}
-        alt="Kion falls into the Digital World"
+        alt="Kion meets a giant python"
     />
     <h1>Snake</h1>
+    <a href="#program" class="link">Jump to the C tutorial and previews</a>
 
     <h2>Story</h2>
     <p>
-        Dashie: <Dashie>This is my line</Dashie>
+        Kion peeled himself off a very large snake. Its head was three turns down
+        the path, busy swallowing an apple.
     </p>
     <p>
-        Kion: <Kion>This is my line</Kion>
+        <Dashie>Ever used Python?</Dashie>
+    </p>
+    <p>
+        <Kion>Once. I spent an hour looking for a missing space.</Kion>
+    </p>
+    <p>
+        The snake grew another square. Its tail stayed put. Kion looked down at the
+        narrow gap between two coils.
+    </p>
+    <p>
+        <Dashie>Well, you've got about ten seconds to find another one.</Dashie>
     </p>
 
-    <h2>Concept</h2>
-    <Image
-        class="rounded-lg"
-        src={title}
-        alt="Title screen for brickout game with SDL on linux"
-    />
-    <Image
-        class="rounded-lg"
-        src={game}
-        alt="Title screen for brickout game with SDL on linux"
-    />
-    <Image
-        class="rounded-lg"
-        src={lose}
-        alt="Title screen for brickout game with SDL on linux"
-    />
-    <Image
-        class="rounded-lg"
-        src={complete}
-        alt="Title screen for brickout game with SDL on linux"
-    />
+    <details>
+        <summary>Original concept art</summary>
+        <Image
+            class="rounded-lg"
+            src={title}
+            alt="Snake title screen"
+        />
+        <Image
+            class="rounded-lg"
+            src={game}
+            alt="Snake gameplay"
+        />
+        <Image
+            class="rounded-lg"
+            src={lose}
+            alt="Snake defeat screen"
+        />
+        <Image
+            class="rounded-lg"
+            src={complete}
+            alt="Snake completion screen"
+        />
+    </details>
+    <details>
+        <summary>Original storyboard panels</summary>
+        {images.map((src, i) => (
+            <img {src} loading="lazy" alt={`Storyboard panel ${i+1}`} />
+        ))}
+    </details>
+    <Tutorial name="snake" />
 
-    <h2>Program</h2>
-
-    <ol>
-        <li>
-            <strong>Setting Up Your Development Environment</strong>
-            <img src={images[0]} />
-            <ul>
-                <li>Install necessary tools (SDL, OpenGL, etc.).</li>
-                <li>Set up a project directory.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Creating a Window with SDL</strong>
-            <img src={images[1]} />
-            <ul>
-                <li>Initialize SDL.</li>
-                <li>Create a window and renderer.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Setting Up OpenGL for 2D Rendering</strong>
-            <img src={images[3]} />
-            <ul>
-                <li>Initialize OpenGL context.</li>
-                <li>Set up viewport and projection.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Loading Game Assets</strong>
-            <img src={images[4]} />
-            <ul>
-                <li>Load images for the snake, food, and background.</li>
-                <li>Set up texture loading with SDL.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Creating the Title Screen</strong>
-            <img src={images[5]} />
-            <ul>
-                <li>Display a title graphic.</li>
-                <li>Implement a start button.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Implementing the Game Loop</strong>
-            <img src={images[6]} />
-            <ul>
-                <li>Handle user input (arrow keys for movement).</li>
-                <li>Update the snake's position.</li>
-                <li>Check for collisions (with walls and food).</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Rendering the Game</strong>
-            <img src={images[7]} />
-            <ul>
-                <li>Render the snake and food.</li>
-                <li>Draw the game area background.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Adding Game Logic</strong>
-            <img src={images[8]} />
-            <ul>
-                <li>Manage the snake's growth and movement.</li>
-                <li>Generate new food when eaten.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Creating Success and Game Over Screens</strong>
-            <img src={images[9]} />
-            <ul>
-                <li>Detect when the snake hits a wall or itself.</li>
-                <li>Display a game over message with score.</li>
-                <li>Implement a restart button.</li>
-            </ul>
-        </li>
-        <li>
-            <strong>Cleaning Up and Exiting</strong>
-            <img src={images[10]} />
-            <ul>
-                <li>Free resources and close SDL.</li>
-                <li>Provide an option to quit the game.</li>
-            </ul>
-        </li>
-    </ol>
-
-    <Image
-        class="rounded-lg"
-        src={end}
-        alt="Kion falls into the Digital World"
-    />
+    <h2 id="ending" class="scroll-mt-20">Conclusion</h2>
+    <p>
+        Kion held the last apple over the gap. <Kion>Wait for it…</Kion> The tail
+        slid forward one square. He pulled Dashie through and let go of the apple
+        just as the jaws snapped shut.
+    </p>
+    <p>
+        <Dashie>How do you like them apples?</Dashie>
+    </p>
+    <p>
+        <Kion>I'm going to be hearing that crunch in my sleep.</Kion> He brushed the
+        sand off his knees. Out beyond the dunes, something perfectly straight cut
+        across the horizon.
+    </p>
+    <Image class="rounded-lg" src={end} alt="Kion and Dashie escape the coils" />
 </Story>

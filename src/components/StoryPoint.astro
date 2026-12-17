@@ -37,9 +37,9 @@ const key = `/src/assets/${imagePath}`;
         ]}
     >
         <time class="font-mono italic">{chapter}</time>
-        <div class="text-lg font-black">{title}</div>
-        <a href={link}>
-            <Image src={images[key]!()} class="rounded-lg" alt={title} />
+        <a href={link} class="block hover:underline">
+            <div class="text-lg font-black">{title}</div>
+            <Image src={images[key]!()} class="rounded-lg" alt="" />
         </a>
         {description}
     </div>

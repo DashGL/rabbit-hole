@@ -3,9 +3,10 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "npx astro dev",
+    "wasm": "node scripts/wasm.mjs",
+    "dev": "npm run wasm && astro dev",
     "check": "npx astro check",
-    "build": "astro check && astro build",
+    "build": "npm run wasm && astro check && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "post": "npx tsx createPost.ts"

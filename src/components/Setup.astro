@@ -1,0 +1,65 @@
+<section id="setup" class="scroll-mt-20">
+    <h2>First build · C and SDL2</h2>
+    <p>
+        Our drawing surface is 480 × 272. One square pixel becomes a 2 × 2
+        square on a Vita. SDL2 scales the image and handles the controller.
+        The lessons use colored shapes so you can work offline without any art files.
+    </p>
+    <p>
+        Make a folder called <code>rabbit</code>. Save
+        <a href="/learn/CMakeLists.txt" download>CMakeLists.txt</a> and
+        <a href="/learn/arcade.h" download>arcade.h</a> there.
+        Type the first step below into <code>triangle.c</code>, including its
+        temporary test. Open a terminal in that folder.
+    </p>
+    <details>
+        <summary>Linux and Raspberry Pi OS</summary>
+        <pre>sudo apt install build-essential cmake libsdl2-dev</pre>
+        <p>Use a desktop session for the window. On a Pi, run the build commands on the Pi itself.</p>
+    </details>
+    <details>
+        <summary>macOS</summary>
+        <p>Install Apple’s command line tools and use Homebrew for SDL2 and CMake.</p>
+        <pre>xcode-select --install
+brew install cmake sdl2</pre>
+    </details>
+    <details>
+        <summary>Windows</summary>
+        <p>Install <a href="https://www.msys2.org/">MSYS2</a>. Use its UCRT64 terminal for installation and all the build commands.</p>
+        <pre>pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja</pre>
+        <pre>pacman -S mingw-w64-ucrt-x86_64-SDL2
+cmake -S . -B build -G Ninja</pre>
+    </details>
+    <h3>Build and run</h3>
+    <pre>cmake -S . -B build
+cmake --build build --target triangle
+./build/triangle</pre>
+    <p>
+        After an edit, repeat the last two commands. When you add another
+        file, run all three again, replacing triangle with its filename
+        without the .c extension. If the compiler reports an undefined
+        function, check that the temporary test is present exactly once.
+    </p>
+    <details>
+        <summary>PS Vita · cross-compile a VPK</summary>
+        <p>Install <a href="https://vitasdk.org/">VitaSDK</a> on your build machine. Set VITASDK and add its bin folder to PATH. Use a separate build directory for the cross-compiler.</p>
+        <pre>{`vdpm install sdl2
+cmake -S . -B vita -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE="$VITASDK/share/vita.toolchain.cmake"
+cmake --build vita`}</pre>
+        <p>Copy vita/triangle.vpk to a homebrew-enabled Vita and install it with VitaShell. The examples use title IDs DGLRH0000 through DGLRH0006. Installing another checkpoint of the same lesson replaces that lesson.</p>
+    </details>
+    <details>
+        <summary>Android · experimental controller build</summary>
+        <p>Use the <a href="https://github.com/libsdl-org/SDL/tree/SDL2/android-project">SDL2 Android project</a> with its CMake option. Put SDL2 sources in app/jni/SDL and the lesson folder in app/jni/src. Set the LESSON CMake variable to the filename stem, such as glide. Build with Android Studio and the NDK. Use a physical controller or keyboard. Touch controls are not included.</p>
+    </details>
+    <details>
+        <summary>WebAssembly · build your own preview</summary>
+        <p>Activate <a href="https://emscripten.org/docs/getting_started/downloads.html">Emscripten</a> and run these commands. Open localhost on port 8000 and select triangle.html.</p>
+        <pre>emcc triangle.c -std=c11 -sUSE_SDL=2 -Os -o triangle.html
+python3 -m http.server 8000</pre>
+    </details>
+</section>
+<style>
+    summary { cursor: pointer; font-weight: 600 }
+    details { margin-block: .75rem }
+</style>

@@ -5,6 +5,12 @@ import StoryPoint from "@components/StoryPoint.astro";
 
 <Page>
     <article class="max-w-screen-xl mx-auto px-2 py-8">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl font-bold">Down the Rabbit Hole</h1>
+            <p class="my-4">Six arcade games stand between Kion and home. Dashie knows the way.</p>
+            <a class="btn btn-primary" href="/story/prologue">Start reading</a>
+            <a class="btn btn-outline" href="/story/forward/#setup">Learn C with SDL2</a>
+        </header>
         <ul
             class="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical"
         >
@@ -19,7 +25,7 @@ import StoryPoint from "@components/StoryPoint.astro";
                 title="Falling Down the Rabbit Hole"
                 imagePath="scenes/T0_End.jpeg"
                 chapter="Chapter 0 End"
-                description="Kion falls into the rabbit hole to meeting a new companion in the process"
+                description="Kion falls into the rabbit hole and meets Dashie"
                 link="/story/forward"
             />
             <StoryPoint
@@ -33,25 +39,25 @@ import StoryPoint from "@components/StoryPoint.astro";
                 title="That Wasn't So Bad, Right?"
                 imagePath="scenes/T1_End.jpeg"
                 chapter="Chapter 1 End"
-                description="The ground never tasted so sweet, Kion manages to scape by despite his incompotence"
-                link="/story/brickout"
+                description="The ground never tasted so sweet, Kion manages to scrape by despite his incompetence"
+                link="/story/brickout/#ending"
             />
             <StoryPoint
-                title="Who isn't afraid of Python"
+                title="Who Isn't Afraid of Python?"
                 imagePath="scenes/T2_Start.jpeg"
                 chapter="Chapter 2 Start"
-                description="Can't say I have any friends. But I'm flattered you think I do."
+                description="A hungry python leaves Kion and Dashie less room to move with every apple."
                 link="/story/snake"
             />
             <StoryPoint
                 title="How Do You Like Dem Apples"
                 imagePath="scenes/T2_End.jpeg"
                 chapter="Chapter 2 End"
-                description="Python isn't that hard to handle. At least that's what she said. "
-                link="/story/snake"
+                description="Kion has one apple left and one chance to slip past the tail."
+                link="/story/snake/#ending"
             />
             <StoryPoint
-                title="Is that civilization"
+                title="Is That Civilization?"
                 imagePath="scenes/T3_Start.jpeg"
                 chapter="Chapter 3 Start"
                 description="Kion and Dashie come across a mysterious pyramid in the desert. But they don't have a way to get to it"
@@ -62,7 +68,7 @@ import StoryPoint from "@components/StoryPoint.astro";
                 imagePath="scenes/T3_End.jpeg"
                 chapter="Chapter 3 End"
                 description="Kion and Dashie clear the blocks away from the Pyramid to find that a spaceship is inside"
-                link="/story/tetris"
+                link="/story/tetris/#ending"
             />
             <StoryPoint
                 title="Omg, aliens are attacking"
@@ -76,12 +82,12 @@ import StoryPoint from "@components/StoryPoint.astro";
                 title="We survived the aliens"
                 imagePath="scenes/T4_End.jpeg"
                 chapter="Chapter 4 End"
-                description="Kion and Dashie managed to get through the last of the aliens and breath a sigh of relief"
-                link="/story/invaders"
+                description="Kion and Dashie managed to get through the last of the aliens and breathe a sigh of relief"
+                link="/story/invaders/#ending"
             />
 
             <StoryPoint
-                title="You don't get it do you"
+                title="You Don't Get It, Do You?"
                 imagePath="scenes/T5_Start.jpeg"
                 chapter="Chapter 5 Start"
                 description="Dashie gets frustrated with Kion's complete lack of understanding his situation. She refuses to help him this time."
@@ -93,7 +99,7 @@ import StoryPoint from "@components/StoryPoint.astro";
                 imagePath="scenes/T5_End.jpeg"
                 chapter="Chapter 5 End"
                 description="Kion and Dashie's ship can barely hold itself together. They run out of fuel and start falling back to the earth"
-                link="/story/astroids"
+                link="/story/astroids/#ending"
             />
             <StoryPoint
                 title="We're falling"
@@ -107,7 +113,7 @@ import StoryPoint from "@components/StoryPoint.astro";
                 imagePath="scenes/T6_End.jpeg"
                 chapter="Chapter 6 End"
                 description="Kion and Dashie manage a crash landing. They get thrown from the ship and tossed into the air. "
-                link="/story/flappy"
+                link="/story/flappy/#ending"
             />
 
             <StoryPoint
@@ -121,8 +127,8 @@ import StoryPoint from "@components/StoryPoint.astro";
                 title="Welcome back Kion"
                 imagePath="scenes/T7_End.jpg"
                 chapter="Epilogue End"
-                description="Dashie days, 'You finally figured it out' as she pops out of the computer, 'common' we have more adventures"
-                link="/story/epilogue"
+                description="A notebook signed with a bunny paw brings it all back."
+                link="/story/epilogue/#ending"
             />
         </ul>
     </article>

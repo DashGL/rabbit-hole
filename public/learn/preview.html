@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DashGL C preview</title>
+<style>
+  body { margin:0; background:#10162a; color:white; font:16px system-ui }
+  canvas { display:block; width:100%; height:auto; image-rendering:pixelated }
+  #status { position:absolute; top:40%; width:100%; text-align:center }
+</style>
+<canvas id="game" width="960" height="544" tabindex="0" aria-label="Game preview"></canvas>
+<div id="status" role="status">Loading WebAssembly…</div>
+<script>
+  const statusText = document.getElementById("status");
+  function failed() { statusText.textContent = "Preview failed to load. Try again or download the C file."; }
+  var Module = {
+    canvas: document.getElementById("game"),
+    onAbort: failed,
+    onRuntimeInitialized() {
+      statusText.textContent = "";
+      Module.canvas.focus({ preventScroll: true });
+    }
+  };
+  const lesson = location.search.slice(1);
+  if (/^[a-z]+-[0-9]+$/.test(lesson)) {
+    const script = document.createElement("script");
+    script.src = "/previews/" + lesson + ".js";
+    script.onerror = failed;
+    document.body.append(script);
+  } else failed();
+</script>
+</html>

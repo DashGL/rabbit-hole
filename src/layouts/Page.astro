@@ -1,7 +1,6 @@
 ---
 import Base from "@layouts/Base.astro";
 import Navbar from "@components/Navbar.astro";
-import Drawer from "@components/Drawer.astro";
 import Footer from "@components/Footer.astro";
 
 export interface Props {
@@ -11,14 +10,13 @@ export interface Props {
 }
 
 const {
-    title = "DashGL Page",
-    description = "Page Description",
-    thumbnail = `${Astro.site}/card.png`,
+    title = "Down the Rabbit Hole | DashGL",
+    description = "Follow Kion and Dashie through six arcade challenges and explore how to build them in C with SDL2.",
+    thumbnail = `${Astro.site}card.png`,
 } = Astro.props;
 ---
 
 <Base title={title} description={description} image={thumbnail}>
-    <Drawer />
     <Navbar />
     <article class="pt-16">
         <slot />

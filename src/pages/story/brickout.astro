@@ -1,4 +1,5 @@
 ---
+import Tutorial from "@components/Tutorial.astro";
 import Story from "@layouts/Story.astro";
 import { Image } from "astro:assets";
 import scene from "@assets/scenes/T1_Start.jpeg";
@@ -24,140 +25,88 @@ for (let i = 0; i < 14; i++) {
     <Image
         class="rounded-lg"
         src={scene}
-        alt="Kion falls into the Digital World"
+        alt="Kion and Dashie trapped behind a brick wall"
     />
     <h1>Brickout</h1>
+    <a href="#program" class="link">Jump to the C tutorial and previews</a>
 
-    <h2>Introduction</h2>
+    <h2>Story</h2>
     <p>
-        Dashie: <Dashie>Where did this come from?</Dashie>
+        The tunnel slammed shut behind them. Kion tried pushing on the bricks. Then
+        he tried pulling. Then, just in case, he tried pushing again.
     </p>
     <p>
-        Kion: <Kion>Omg: We're locked in here!!</Kion>
+        <Dashie>There's no other way, Kion.</Dashie> Dashie tossed him a ball. It
+        bounced off his forehead, knocked a brick loose and disappeared down a hole
+        in the floor. Somewhere a cheerful little tune played.
     </p>
-
-    <h2>Concept</h2>
-    <Image
-        class="rounded-lg"
-        src={title}
-        alt="Title screen for brickout game with SDL on linux"
-    />
-
-    <Image
-        class="rounded-lg"
-        src={game}
-        alt="Gameplay loop for brickout game with SDL on linux"
-    />
-
-    <Image
-        class="rounded-lg"
-        src={lose}
-        alt="Option 1 for when Kion loses and gets trapped"
-    />
-
-    <Image
-        class="rounded-lg"
-        src={over}
-        alt="Option 2 for when Kion loses and gets trapped"
-    />
-
-    <Image
-        class="rounded-lg"
-        src={complete}
-        alt="Complete screen for when Kion loses and gets trapped"
-    />
-
-    <h2>Program</h2>
-    <h3>Step 1: Setting Up the Development Environment</h3>
-    <img src={images[0]}/>
     <p>
-        Installing the necessary tools and libraries for Raspberry Pi
-        development. Creating a new project directory for your Brickout game.
+        <Kion>Did I just lose a life?</Kion>
     </p>
-    <h3>Step 2: Configuring SDL and OpenGL</h3>
-    <img src={images[1]}/>
     <p>
-        Initializing SDL and setting up an OpenGL context for rendering.
-        Creating a window for the game.
-    </p>
-    <h3>Step 3: Creating the Title Screen</h3>
-    <img src={images[2]}/>
-    <p>
-        Designing the title screen with text and graphics. Handling user input
-        to start the game.
-    </p>
-    <h3>Step 4: Implementing the Game Loop</h3>
-    <img src={images[3]}/>
-    <p>
-        Setting up the main game loop for controlling gameplay. Handling events,
-        updating game logic, and rendering the game.
-    </p>
-    <h3>Step 5: Building the Paddle</h3>
-    <img src={images[4]}/>
-    <p>
-        Creating a paddle object that the player can control. Implementing
-        movement and collision detection.
-    </p>
-    <h3>Step 6: Spawning the Ball</h3>
-    <img src={images[5]}/>
-    <p>
-        Generating the ball that bounces around the screen. Applying initial
-        velocity and collision detection.
-    </p>
-    <h3>Step 7: Designing the Bricks</h3>
-    <img src={images[6]}/>
-    <p>
-        Creating a grid of bricks for the player to break. Managing different
-        types of bricks and their states.
-    </p>
-    <h3>Step 8: Handling Collisions</h3>
-    <img src={images[7]}/>
-    <p>
-        Implementing collision detection between the ball, paddle, and bricks.
-        Updating game state based on collisions.
-    </p>
-    <h3>Step 9: Adding Scoring and Lives</h3>
-    <img src={images[8]}/>
-    <p>
-        Keeping track of the player's score and remaining lives. Displaying this
-        information on the screen.
-    </p>
-    <h3>Step 10: Implementing Game Over</h3>
-    <img src={images[9]}/>
-    <p>
-        Detecting when the player has no lives left. Displaying a game over
-        screen and allowing the player to restart.
-    </p>
-    <h3>Step 11: Adding Power-Ups</h3>
-    <img src={images[10]}/>
-    <p>
-        Implementing power-up items that enhance gameplay. Modifying paddle,
-        ball, or brick behavior with power-ups.
-    </p>
-    <h3>Step 12: Creating a Success Screen</h3>
-    <img src={images[11]}/>
-    <p>
-        Designing a success screen for when the player completes all levels.
-        Allowing the player to restart or return to the title screen.
-    </p>
-    <h3>Step 13: Sound and Music</h3>
-    <img src={images[12]}/>
-    <p>
-        Integrating sound effects and background music to enhance the gaming
-        experience. Implementing audio control for different game events.
-    </p>
-    <h3>Step 14: Final Testing and Deployment</h3>
-    <img src={images[13]}/>
-    <p>
-        Thoroughly testing the game on the Raspberry Pi. Preparing the game for
-        distribution and deployment.
+        <Dashie>Good news! You know how to break the bricks.</Dashie> She slid a
+        long paddle across the floor with her foot. <Dashie>Try keeping this
+        one.</Dashie>
     </p>
 
-    <h2>Conclusion</h2>
+    <details>
+        <summary>Original concept art</summary>
+        <Image
+            class="rounded-lg"
+            src={title}
+            alt="Brickout title screen"
+        />
 
-    <Image
-        class="rounded-lg"
-        src={end}
-        alt="Kion falls into the Digital World"
-    />
+        <Image
+            class="rounded-lg"
+            src={game}
+            alt="Brickout gameplay"
+        />
+
+        <Image
+            class="rounded-lg"
+            src={lose}
+            alt="Brickout defeat screen"
+        />
+
+        <Image
+            class="rounded-lg"
+            src={over}
+            alt="Brickout game over screen"
+        />
+
+        <Image
+            class="rounded-lg"
+            src={complete}
+            alt="Brickout completion screen"
+        />
+    </details>
+    <details>
+        <summary>Original storyboard panels</summary>
+        {images.map((src, i) => (
+            <img {src} loading="lazy" alt={`Storyboard panel ${i+1}`} />
+        ))}
+    </details>
+    <Tutorial name="brickout" />
+
+    <h2 id="ending" class="scroll-mt-20">Conclusion</h2>
+    <p>
+        The last brick was tucked away in the corner. Every time Kion hit the ball
+        straight up, it came straight back down. On the next bounce he stepped aside
+        and caught it with the very tip of the paddle.
+    </p>
+    <p>
+        The ball shot sideways. The brick popped. So did the floor.
+    </p>
+    <p>
+        Kion landed face first in the dirt and kissed it. <Kion>Sweet, beautiful,
+        solid ground.</Kion>
+    </p>
+    <p>
+        <Dashie>That wasn't so bad, right?</Dashie>
+    </p>
+    <p>
+        The ground under his cheek started to slither.
+    </p>
+    <Image class="rounded-lg" src={end} alt="Kion finally reaches solid ground" />
 </Story>
